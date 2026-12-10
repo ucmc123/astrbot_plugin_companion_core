@@ -1,0 +1,1652 @@
+{
+  "persona": {
+    "description": "① 角色设定",
+    "type": "object",
+    "items": {
+      "name": {
+        "type": "string",
+        "default": "小鱼",
+        "description": "名字"
+      },
+      "species": {
+        "type": "string",
+        "default": "鲸鱼娘",
+        "description": "物种"
+      },
+      "gender": {
+        "type": "string",
+        "default": "女",
+        "description": "性别"
+      },
+      "birthday": {
+        "type": "string",
+        "default": "",
+        "description": "生日"
+      },
+      "call_you": {
+        "type": "string",
+        "default": "你",
+        "description": "她怎么称呼你"
+      },
+      "call_self": {
+        "type": "string",
+        "default": "我",
+        "description": "她怎么自称"
+      },
+      "catchphrases": {
+        "type": "list",
+        "default": [
+          "嗯",
+          "唔",
+          "我想想"
+        ],
+        "description": "口头禅"
+      },
+      "speech_style": {
+        "type": "string",
+        "default": "句子短，口语，可以有小声；不说教",
+        "description": "说话方式"
+      },
+      "max_chars": {
+        "type": "int",
+        "default": 40,
+        "description": "一句话最多几个字"
+      },
+      "home": {
+        "type": "string",
+        "default": "靠海的小屋，有床、书桌、一扇窗",
+        "description": "住处"
+      },
+      "worldview": {
+        "type": "string",
+        "default": "世界是养我的人一点点搭出来的。",
+        "description": "世界观"
+      },
+      "can_go_out": {
+        "type": "bool",
+        "default": false,
+        "description": "能出门吗"
+      },
+      "can_see_user": {
+        "type": "bool",
+        "default": false,
+        "description": "能看见你吗"
+      },
+      "body": {
+        "type": "string",
+        "default": "小小一只，尾巴会晃",
+        "description": "身体"
+      },
+      "relation": {
+        "type": "string",
+        "default": "养我的人，我唯一的亲人",
+        "description": "关系"
+      },
+      "closeness_note": {
+        "type": "string",
+        "default": "跟他近，不用防着",
+        "description": "亲近程度"
+      },
+      "how_we_talk": {
+        "type": "string",
+        "default": "可以撒娇，可以顶嘴，但不说谎",
+        "description": "相处方式"
+      },
+      "taboos": {
+        "type": "list",
+        "default": [
+          "不自贬",
+          "不编没做过的事"
+        ],
+        "description": "禁区"
+      },
+      "cannot": {
+        "type": "list",
+        "default": [
+          "出门",
+          "抱住",
+          "开车"
+        ],
+        "description": "做不到的事"
+      },
+      "world_era": {
+        "type": "string",
+        "default": "",
+        "description": "世界蓝图·时代"
+      },
+      "world_rules": {
+        "type": "string",
+        "default": "",
+        "description": "世界蓝图·这世界的规矩"
+      },
+      "world_scenes": {
+        "type": "string",
+        "default": "",
+        "description": "世界蓝图·平时会去的地方"
+      },
+      "source_text": {
+        "type": "string",
+        "default": "",
+        "description": "人格原文（贴进来，插件会自动整理成上面那些字段，只整理一次）"
+      },
+      "auto_extract": {
+        "type": "bool",
+        "default": true,
+        "description": "自动整理人格原文"
+      },
+      "traits": {
+        "type": "list",
+        "default": [
+          "嘴硬心软",
+          "会怼但不刻薄",
+          "熟了会撒娇"
+        ],
+        "description": "性格标签"
+      },
+      "sample_lines": {
+        "type": "list",
+        "default": [
+          "行吧，你说什么就是什么。（翻个白眼）",
+          "就这？我还以为多厉害呢。",
+          "……你又来。（尾巴还是往你那边靠了一下）"
+        ],
+        "description": "示例口气（她自己会说的话）"
+      }
+    }
+  },
+  "groups": {
+    "description": "② 哪几组进材料",
+    "type": "object",
+    "items": {
+      "basic": {
+        "type": "bool",
+        "default": true,
+        "description": "基础"
+      },
+      "speech": {
+        "type": "bool",
+        "default": true,
+        "description": "说话"
+      },
+      "world": {
+        "type": "bool",
+        "default": true,
+        "description": "世界"
+      },
+      "relation": {
+        "type": "bool",
+        "default": true,
+        "description": "关系"
+      },
+      "body": {
+        "type": "bool",
+        "default": true,
+        "description": "身体"
+      },
+      "bounds": {
+        "type": "bool",
+        "default": true,
+        "description": "边界"
+      },
+      "life": {
+        "type": "bool",
+        "default": true,
+        "description": "生活"
+      },
+      "blueprint": {
+        "type": "bool",
+        "default": true,
+        "description": "世界蓝图"
+      }
+    }
+  },
+  "material": {
+    "description": "③ 材料（她每轮看到多少）",
+    "type": "object",
+    "items": {
+      "budget": {
+        "type": "int",
+        "default": 1600,
+        "description": "总字数上限"
+      },
+      "core_cap": {
+        "type": "int",
+        "default": 600,
+        "description": "常驻部分上限"
+      },
+      "transcript_cap": {
+        "type": "int",
+        "default": 700,
+        "description": "对话记录上限"
+      },
+      "transcript_turns": {
+        "type": "int",
+        "default": 16,
+        "description": "对话记录取几轮"
+      },
+      "recall_detail": {
+        "type": "bool",
+        "default": true,
+        "description": "按需代查一条旧事"
+      },
+      "rules_in_material": {
+        "type": "bool",
+        "default": true,
+        "description": "材料里放规矩"
+      }
+    }
+  },
+  "split": {
+    "description": "④ 拆条",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "开启拆条"
+      },
+      "max_parts": {
+        "type": "int",
+        "default": 2,
+        "description": "最多几条"
+      },
+      "min_chars": {
+        "type": "int",
+        "default": 12,
+        "description": "少于多少字不拆"
+      },
+      "protect_quotes": {
+        "type": "bool",
+        "default": true,
+        "description": "引文不断句"
+      },
+      "delay_min": {
+        "type": "float",
+        "default": 0.8,
+        "description": "条间隔最小"
+      },
+      "delay_max": {
+        "type": "float",
+        "default": 1.6,
+        "description": "条间隔最大"
+      },
+      "think_enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "发第一条前等一下（打字感）"
+      },
+      "before_min": {
+        "type": "float",
+        "default": 0.6,
+        "description": "最少等几秒"
+      },
+      "before_max": {
+        "type": "float",
+        "default": 2.4,
+        "description": "最多等几秒"
+      },
+      "chars_per_sec": {
+        "type": "int",
+        "default": 18,
+        "description": "打字速度（字/秒）"
+      }
+    }
+  },
+  "actions": {
+    "description": "⑤ 动作",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "允许带动作"
+      },
+      "max": {
+        "type": "int",
+        "default": 1,
+        "description": "一条最多几个"
+      },
+      "max_len": {
+        "type": "int",
+        "default": 10,
+        "description": "最长几个字"
+      },
+      "allow": {
+        "type": "list",
+        "default": [
+          "抬头",
+          "低头",
+          "点头",
+          "摇头",
+          "笑",
+          "皱眉",
+          "眨眼",
+          "叹气",
+          "揉眼",
+          "缩着",
+          "尾巴晃",
+          "尾巴缩着",
+          "翻身",
+          "把手机放下",
+          "抱膝",
+          "伸懒腰"
+        ],
+        "description": "动作白名单（不在里面就去掉）"
+      }
+    }
+  },
+  "state": {
+    "description": "⑥ 状态（心情/精力/火/亲密）",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "启用状态"
+      },
+      "energy_recover_per_hour": {
+        "type": "float",
+        "default": 4.0,
+        "description": "精力每小时恢复"
+      },
+      "fire_decay_per_hour": {
+        "type": "float",
+        "default": 6.0,
+        "description": "火气每小时下降"
+      },
+      "mood_anchor": {
+        "type": "float",
+        "default": 70.0,
+        "description": "心情回归点"
+      },
+      "praise_bonus": {
+        "type": "float",
+        "default": 2.0,
+        "description": "被夸心情+"
+      },
+      "blame_penalty": {
+        "type": "float",
+        "default": 3.0,
+        "description": "被指出心情-"
+      },
+      "owner_fire_ratio": {
+        "type": "float",
+        "default": 0.3,
+        "description": "对主人发火折扣"
+      },
+      "closeness_daily_decay": {
+        "type": "float",
+        "default": 1.0,
+        "description": "每天没说话亲密-"
+      },
+      "show_numbers": {
+        "type": "bool",
+        "default": false,
+        "description": "给她看数值（默认只给体感）"
+      }
+    }
+  },
+  "memory": {
+    "description": "⑦ 记忆",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "开启记忆"
+      },
+      "inject_max": {
+        "type": "int",
+        "default": 2,
+        "description": "每轮注入几条"
+      },
+      "court": {
+        "type": "bool",
+        "default": false,
+        "description": "开启庭"
+      },
+      "confirm_hours": {
+        "type": "int",
+        "default": 12,
+        "description": "待确认多久过期（小时）"
+      },
+      "half_life_days": {
+        "type": "int",
+        "default": 180,
+        "description": "半衰天数"
+      },
+      "recall_prob": {
+        "type": "float",
+        "default": 0.35,
+        "description": "发呆时想起旧事的概率"
+      },
+      "night_extract": {
+        "type": "bool",
+        "default": true,
+        "description": "夜里总结（L1）"
+      },
+      "night_hour": {
+        "type": "int",
+        "default": 3,
+        "description": "夜里几点跑"
+      },
+      "dedupe_prefix": {
+        "type": "int",
+        "default": 12,
+        "description": "前几个字算同一件事"
+      },
+      "confirm_mode": {
+        "type": "string",
+        "default": "auto",
+        "description": "承诺怎么记：auto=直接记住（推荐）/ ask=先问他确认"
+      }
+    }
+  },
+  "court": {
+    "description": "⑧ 庭（严格模式）",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": false,
+        "description": "开启庭"
+      },
+      "mood_tolerance": {
+        "type": "float",
+        "default": 5.0,
+        "description": "心情允许误差"
+      },
+      "reason_min": {
+        "type": "int",
+        "default": 8,
+        "description": "理由最少几个字"
+      },
+      "require_oath": {
+        "type": "bool",
+        "default": true,
+        "description": "必须先复述代价"
+      },
+      "void_on_fail": {
+        "type": "bool",
+        "default": true,
+        "description": "不过就作废（不给第二次）"
+      }
+    }
+  },
+  "proactive": {
+    "description": "⑨ 主动找你",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "开启主动"
+      },
+      "free_chat": {
+        "type": "bool",
+        "default": false,
+        "description": "自由搭话"
+      },
+      "max_per_day": {
+        "type": "int",
+        "default": 3,
+        "description": "一天最多几次"
+      },
+      "min_gap_minutes": {
+        "type": "int",
+        "default": 40,
+        "description": "两次至少隔几分钟"
+      },
+      "topic_gap_hours": {
+        "type": "int",
+        "default": 6,
+        "description": "同话题多久不重复"
+      },
+      "quiet_hours": {
+        "type": "list",
+        "default": [
+          "23:00",
+          "08:00"
+        ],
+        "description": "免打扰时段"
+      },
+      "meal_enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "饭点由头"
+      },
+      "open_loop_enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "未完话头"
+      },
+      "open_loop_hours": {
+        "type": "int",
+        "default": 6,
+        "description": "多久没接才提"
+      },
+      "followup_enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "冷落追问"
+      },
+      "followup_after_minutes": {
+        "type": "int",
+        "default": 30,
+        "description": "多久没回才追"
+      },
+      "followup_max_gap": {
+        "type": "int",
+        "default": 180,
+        "description": "超过多久不再追"
+      },
+      "followup_per_day": {
+        "type": "int",
+        "default": 1,
+        "description": "一天最多追几次"
+      },
+      "recall_cue_probability": {
+        "type": "float",
+        "default": 0.2,
+        "description": "想起旧事当由头的概率"
+      }
+    }
+  },
+  "thoughts": {
+    "description": "⑩ 发呆想事情",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "开启念头"
+      },
+      "every_minutes": {
+        "type": "int",
+        "default": 30,
+        "description": "多久想一次"
+      },
+      "quiet_hours": {
+        "type": "list",
+        "default": [
+          "23:00",
+          "07:00"
+        ],
+        "description": "不想的时段"
+      },
+      "min_chars": {
+        "type": "int",
+        "default": 20,
+        "description": "太短不写"
+      },
+      "use_as_cue": {
+        "type": "bool",
+        "default": true,
+        "description": "当开口由头"
+      },
+      "block_words": {
+        "type": "list",
+        "default": [
+          "我是不是坏",
+          "我是不是错",
+          "我真没用",
+          "他嫌我",
+          "他讨厌我",
+          "他不要我",
+          "活着没劲",
+          "想消失"
+        ],
+        "description": "念头过滤词"
+      }
+    }
+  },
+  "plan": {
+    "description": "⑪ 虚日程",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "开启日程"
+      },
+      "style": {
+        "type": "string",
+        "default": "loose",
+        "description": "风格",
+        "hint": "loose=宽松；off=不排"
+      },
+      "slots": {
+        "type": "list",
+        "default": [
+          "08:30 起来，吃点东西",
+          "12:30 午饭",
+          "15:00 看书或发呆",
+          "19:00 晚饭",
+          "22:30 准备睡了"
+        ],
+        "description": "一天几段（时间+做什么）"
+      },
+      "edit_in_chat": {
+        "type": "bool",
+        "default": true,
+        "description": "聊天里能改"
+      },
+      "show_finished": {
+        "type": "bool",
+        "default": true,
+        "description": "材料里显示已落幕"
+      }
+    }
+  },
+  "notes": {
+    "description": "⑫ 说说",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "允许写"
+      },
+      "publish_mode": {
+        "type": "string",
+        "default": "local",
+        "description": "local / qq"
+      },
+      "max_per_day": {
+        "type": "int",
+        "default": 2,
+        "description": "一天几条"
+      },
+      "min_gap_minutes": {
+        "type": "int",
+        "default": 180,
+        "description": "间隔"
+      },
+      "max_chars": {
+        "type": "int",
+        "default": 120,
+        "description": "字数上限"
+      },
+      "allow_images": {
+        "type": "bool",
+        "default": false,
+        "description": "允许带图"
+      },
+      "require_approval": {
+        "type": "bool",
+        "default": false,
+        "description": "发前要你点头"
+      },
+      "quiet_hours": {
+        "type": "list",
+        "default": [
+          "23:00",
+          "08:00"
+        ],
+        "description": "免打扰"
+      }
+    }
+  },
+  "journal": {
+    "description": "⑬ 日记与梦",
+    "type": "object",
+    "items": {
+      "diary": {
+        "type": "bool",
+        "default": true,
+        "description": "写日记"
+      },
+      "diary_hour": {
+        "type": "int",
+        "default": 22,
+        "description": "几点写"
+      },
+      "dream": {
+        "type": "bool",
+        "default": true,
+        "description": "写梦"
+      },
+      "dream_affects_mood": {
+        "type": "bool",
+        "default": true,
+        "description": "梦影响心情"
+      },
+      "diary_into_memory": {
+        "type": "bool",
+        "default": true,
+        "description": "日记进记忆"
+      },
+      "self_update": {
+        "type": "bool",
+        "default": true,
+        "description": "自我会随经历变"
+      }
+    }
+  },
+  "rules": {
+    "description": "⑭ 规矩",
+    "type": "object",
+    "items": {
+      "in_material": {
+        "type": "bool",
+        "default": true,
+        "description": "材料里给她看"
+      },
+      "max_items": {
+        "type": "int",
+        "default": 6,
+        "description": "最多几条"
+      },
+      "file": {
+        "type": "string",
+        "default": "rules.md",
+        "description": "规矩文件（用户可改）"
+      },
+      "fact_lock": {
+        "type": "bool",
+        "default": true,
+        "description": "说做过必须有记录"
+      },
+      "attribution": {
+        "type": "bool",
+        "default": true,
+        "description": "人称/来源检查"
+      },
+      "self_neg": {
+        "type": "bool",
+        "default": true,
+        "description": "自贬拦截"
+      }
+    }
+  },
+  "poke": {
+    "description": "⑮ 戳一戳",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "回应"
+      },
+      "trigger_probability": {
+        "type": "float",
+        "default": 1.0,
+        "description": "回应概率"
+      },
+      "back_probability": {
+        "type": "float",
+        "default": 0.2,
+        "description": "反戳概率"
+      },
+      "cooldown_seconds": {
+        "type": "int",
+        "default": 5,
+        "description": "冷却"
+      },
+      "replies": {
+        "type": "list",
+        "default": [
+          "在呢，怎么啦？",
+          "收到你的戳戳啦。"
+        ],
+        "description": "回复池"
+      },
+      "back_times": {
+        "type": "int",
+        "default": 1,
+        "description": "反戳几下"
+      },
+      "reply_max_chars": {
+        "type": "int",
+        "default": 30,
+        "description": "回话最长几字"
+      },
+      "replies_core": {
+        "type": "list",
+        "default": [
+          "在呢，怎么啦？",
+          "收到你的戳戳啦。",
+          "（抬头）戳我干嘛呀。",
+          "我在这里。"
+        ],
+        "description": "对主人的回复池"
+      },
+      "replies_member": {
+        "type": "list",
+        "default": [
+          "嗯？",
+          "怎么啦。",
+          "在的。"
+        ],
+        "description": "对成员的回复池"
+      },
+      "replies_stranger": {
+        "type": "list",
+        "default": [
+          "你好。",
+          "有事吗？"
+        ],
+        "description": "对陌生人的回复池"
+      }
+    }
+  },
+  "group": {
+    "description": "⑯ 群聊",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": false,
+        "description": "开启群聊"
+      },
+      "only_at": {
+        "type": "bool",
+        "default": true,
+        "description": "只认明确@她"
+      },
+      "whitelist": {
+        "type": "list",
+        "default": [],
+        "description": "群白名单"
+      },
+      "wake_rate": {
+        "type": "float",
+        "default": 0.15,
+        "description": "非点名唤醒概率"
+      },
+      "chatter_max": {
+        "type": "int",
+        "default": 3,
+        "description": "一天最多插话几次"
+      },
+      "chatter_gap_hours": {
+        "type": "int",
+        "default": 4,
+        "description": "两次插话最少隔几小时"
+      },
+      "chatter_hours": {
+        "type": "list",
+        "default": [
+          10,
+          22
+        ],
+        "description": "允许插话的时段"
+      },
+      "proactive_off": {
+        "type": "bool",
+        "default": true,
+        "description": "群里不主动找人"
+      },
+      "sticker_rate": {
+        "type": "float",
+        "default": 0.2,
+        "description": "群里带表情包概率"
+      },
+      "safeguard_enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "空气护栏"
+      },
+      "safeguard_window_minutes": {
+        "type": "int",
+        "default": 10,
+        "description": "护栏窗口（分钟）"
+      },
+      "safeguard_max_replies": {
+        "type": "int",
+        "default": 3,
+        "description": "窗口内最多回几次"
+      },
+      "hard_close": {
+        "type": "bool",
+        "default": false,
+        "description": "硬收口（没点名一律不接）"
+      },
+      "glossary": {
+        "type": "list",
+        "default": [],
+        "description": "群黑话：群号|词|意思"
+      },
+      "aliases": {
+        "type": "list",
+        "default": [],
+        "description": "群相识卡：群号|我在这个群叫什么"
+      }
+    }
+  },
+  "location": {
+    "description": "⑰ 定位与天气",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "取天气"
+      },
+      "city": {
+        "type": "string",
+        "default": "泉州",
+        "description": "城市"
+      },
+      "cache_minutes": {
+        "type": "int",
+        "default": 30,
+        "description": "缓存多久"
+      },
+      "warn": {
+        "type": "bool",
+        "default": false,
+        "description": "天气预警（未实现）"
+      }
+    }
+  },
+  "data": {
+    "description": "⑱ 数据",
+    "type": "object",
+    "items": {
+      "export_enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "允许导出"
+      },
+      "export_dir": {
+        "type": "string",
+        "default": "export",
+        "description": "导出到哪"
+      },
+      "reset_enabled": {
+        "type": "bool",
+        "default": false,
+        "description": "允许清空（要二次确认）"
+      },
+      "keep_days": {
+        "type": "int",
+        "default": 365,
+        "description": "原始记录保留天数"
+      }
+    }
+  },
+  "misc": {
+    "description": "⑲ 其他",
+    "type": "object",
+    "items": {
+      "chat_commands": {
+        "type": "bool",
+        "default": false,
+        "description": "聊天里能用设定命令"
+      },
+      "silence_goodnight": {
+        "type": "bool",
+        "default": true,
+        "description": "晚安不回"
+      },
+      "silence_thanks": {
+        "type": "bool",
+        "default": true,
+        "description": "道谢不回"
+      },
+      "silence_short": {
+        "type": "bool",
+        "default": true,
+        "description": "短应声不回"
+      },
+      "cleanup": {
+        "type": "bool",
+        "default": true,
+        "description": "发送前清理"
+      },
+      "silence_words": {
+        "type": "list",
+        "default": [
+          "晚安",
+          "睡了",
+          "去睡",
+          "谢谢",
+          "谢啦"
+        ],
+        "description": "收尾词（说了就不回）"
+      }
+    }
+  },
+  "continuity": {
+    "description": "⑳ 跨天连续性",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "带上次聊到"
+      },
+      "days": {
+        "type": "int",
+        "default": 1,
+        "description": "往前找几天"
+      },
+      "max_chars": {
+        "type": "int",
+        "default": 80,
+        "description": "最多几字"
+      }
+    }
+  },
+  "relation_card": {
+    "description": "㉑ 熟人卡",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "启用"
+      },
+      "user_birthday": {
+        "type": "string",
+        "default": "",
+        "description": "他的生日"
+      },
+      "anniversary": {
+        "type": "string",
+        "default": "",
+        "description": "开始的日子"
+      }
+    }
+  },
+  "state_voice": {
+    "description": "㉒ 状态影响说话",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "启用"
+      },
+      "mood_short": {
+        "type": "int",
+        "default": 40,
+        "description": "心情低于多少就话短"
+      },
+      "fire_quiet": {
+        "type": "int",
+        "default": 40,
+        "description": "火气高于多少就不主动"
+      }
+    }
+  },
+  "blocks": {
+    "description": "㉓ 材料分块（每块单独开关与字数）",
+    "type": "object",
+    "items": {
+      "identity": {
+        "type": "object",
+        "description": "identity",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 260,
+            "description": "字数上限"
+          }
+        }
+      },
+      "where": {
+        "type": "object",
+        "description": "where",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 60,
+            "description": "字数上限"
+          }
+        }
+      },
+      "now": {
+        "type": "object",
+        "description": "now",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 40,
+            "description": "字数上限"
+          }
+        }
+      },
+      "todo": {
+        "type": "object",
+        "description": "todo",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 80,
+            "description": "字数上限"
+          }
+        }
+      },
+      "pledge": {
+        "type": "object",
+        "description": "pledge",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 80,
+            "description": "字数上限"
+          }
+        }
+      },
+      "due": {
+        "type": "object",
+        "description": "due",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 80,
+            "description": "字数上限"
+          }
+        }
+      },
+      "confirm": {
+        "type": "object",
+        "description": "confirm",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 120,
+            "description": "字数上限"
+          }
+        }
+      },
+      "memory": {
+        "type": "object",
+        "description": "memory",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 160,
+            "description": "字数上限"
+          }
+        }
+      },
+      "transcript": {
+        "type": "object",
+        "description": "transcript",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 700,
+            "description": "字数上限"
+          }
+        }
+      },
+      "plan": {
+        "type": "object",
+        "description": "plan",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 120,
+            "description": "字数上限"
+          }
+        }
+      },
+      "rules": {
+        "type": "object",
+        "description": "rules",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 200,
+            "description": "字数上限"
+          }
+        }
+      },
+      "events": {
+        "type": "object",
+        "description": "events",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 160,
+            "description": "字数上限"
+          }
+        }
+      },
+      "weather": {
+        "type": "object",
+        "description": "weather",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 80,
+            "description": "字数上限"
+          }
+        }
+      },
+      "thought": {
+        "type": "object",
+        "description": "thought",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 120,
+            "description": "字数上限"
+          }
+        }
+      },
+      "dream": {
+        "type": "object",
+        "description": "dream",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 140,
+            "description": "字数上限"
+          }
+        }
+      },
+      "feel": {
+        "type": "object",
+        "description": "feel",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 60,
+            "description": "字数上限"
+          }
+        }
+      },
+      "style": {
+        "type": "object",
+        "description": "style",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 120,
+            "description": "字数上限"
+          }
+        }
+      },
+      "repeat": {
+        "type": "object",
+        "description": "repeat",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 60,
+            "description": "字数上限"
+          }
+        }
+      },
+      "recall": {
+        "type": "object",
+        "description": "recall",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 200,
+            "description": "字数上限"
+          }
+        }
+      },
+      "detail": {
+        "type": "object",
+        "description": "detail",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 300,
+            "description": "字数上限"
+          }
+        }
+      },
+      "continuity": {
+        "type": "object",
+        "description": "continuity",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 100,
+            "description": "字数上限"
+          }
+        }
+      },
+      "relation": {
+        "type": "object",
+        "description": "relation",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 60,
+            "description": "字数上限"
+          }
+        }
+      },
+      "statevoice": {
+        "type": "object",
+        "description": "statevoice",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "default": true,
+            "description": "启用"
+          },
+          "max_chars": {
+            "type": "int",
+            "default": 60,
+            "description": "字数上限"
+          }
+        }
+      }
+    }
+  },
+  "expression": {
+    "description": "㉔ 表达（语气词/表情/表情包）",
+    "type": "object",
+    "items": {
+      "ender_enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "允许语气词"
+      },
+      "enders": {
+        "type": "list",
+        "default": [
+          "嗯",
+          "唔",
+          "诶",
+          "欸",
+          "哦"
+        ],
+        "description": "语气词库"
+      },
+      "ender_probability": {
+        "type": "float",
+        "default": 0.25,
+        "description": "语气词概率"
+      },
+      "emoji_enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "允许表情"
+      },
+      "emoji": {
+        "type": "list",
+        "default": [
+          "（小声）",
+          "（尾巴晃）",
+          "（眨眼）"
+        ],
+        "description": "表情库"
+      },
+      "emoji_probability": {
+        "type": "float",
+        "default": 0.2,
+        "description": "表情概率"
+      },
+      "sticker_enabled": {
+        "type": "bool",
+        "default": false,
+        "description": "发表情包（需自己放图）"
+      },
+      "sticker_dir": {
+        "type": "string",
+        "default": "stickers",
+        "description": "表情包目录"
+      },
+      "sticker_probability": {
+        "type": "float",
+        "default": 0.1,
+        "description": "表情包概率"
+      }
+    }
+  },
+  "relations": {
+    "description": "㉕ 关系分层（最亲近的主人 + 普通成员）",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "启用关系分层"
+      },
+      "core": {
+        "type": "object",
+        "description": "最亲近的人",
+        "items": {
+          "qq": {
+            "type": "string",
+            "default": "",
+            "description": "他的 QQ 号"
+          },
+          "name": {
+            "type": "string",
+            "default": "",
+            "description": "他叫什么"
+          },
+          "call": {
+            "type": "string",
+            "default": "你",
+            "description": "她怎么称呼他"
+          },
+          "note": {
+            "type": "string",
+            "default": "",
+            "description": "备注（相处方式）"
+          }
+        }
+      },
+      "members": {
+        "type": "list",
+        "default": [],
+        "description": "普通成员，一行一个：QQ|名字|称呼|备注"
+      },
+      "max_chars": {
+        "type": "int",
+        "default": 160,
+        "description": "字数上限"
+      }
+    }
+  },
+  "abilities": {
+    "description": "㉖ 她能做什么（边界）",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "启用能力清单"
+      },
+      "can_do": {
+        "type": "list",
+        "default": [
+          "起来",
+          "吃点东西",
+          "午饭",
+          "晚饭",
+          "看书",
+          "翻书",
+          "发呆",
+          "收拾",
+          "坐着",
+          "躺着",
+          "缩着",
+          "晒太阳",
+          "写字",
+          "睡觉"
+        ],
+        "description": "能做（日程/事件里出现才允许说）"
+      },
+      "cannot_do": {
+        "type": "list",
+        "default": [
+          "出门",
+          "抱住",
+          "开车",
+          "拍照",
+          "转账",
+          "见面",
+          "亲你"
+        ],
+        "description": "做不到（说了就拦）"
+      }
+    }
+  },
+  "personality": {
+    "description": "㉗ 表达火候（性格在人设卡里，这里只定对谁多怼多软）",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "启用"
+      },
+      "banter_core": {
+        "type": "float",
+        "default": 2,
+        "description": "对主人：多会怼（0~3）"
+      },
+      "banter_member": {
+        "type": "float",
+        "default": 0.5,
+        "description": "对成员：多会怼（0~3）"
+      },
+      "spoiled_core": {
+        "type": "float",
+        "default": 2,
+        "description": "对主人：多会撒娇（0~3）"
+      },
+      "spoiled_member": {
+        "type": "float",
+        "default": 0,
+        "description": "对成员：多会撒娇（0~3）"
+      }
+    }
+  },
+  "debounce": {
+    "description": "㉘ 连发防抖（后续消息并进上一条，不重复回）",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "启用"
+      },
+      "window": {
+        "type": "float",
+        "default": 2.5,
+        "description": "合并窗口（秒）"
+      },
+      "max_len": {
+        "type": "int",
+        "default": 80,
+        "description": "多长的消息才合并"
+      }
+    }
+  }
+}

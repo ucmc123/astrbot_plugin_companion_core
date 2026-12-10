@@ -1,0 +1,18 @@
+﻿name: astrbot_plugin_companion_core
+display_name: 我会记得你
+desc: 给她一个身份、一段记忆、一点日子。人设七组、承诺自动记住、日程自己走、说做过要能对上记录、丧的话过不去。装上就能用，面板 28 组可调。
+version: 1.0.0
+author: dafeiyu
+repo: https://github.com/ucmc123/astrbot_plugin_companion_core
+category: roleplay
+astrbot_version: ">=4.17.0"
+support_platforms:
+  - aiocqhttp
+  - qq_official
+  - telegram
+tags:
+  - 陪伴
+  - 记忆
+  - 人设
+links:
+  documentation: https://github.com/ucmc123/astrbot_plugin_companion_core#readme
