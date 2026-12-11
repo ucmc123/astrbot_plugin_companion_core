@@ -17,6 +17,7 @@ from datetime import datetime
 
 from astrbot.api.event import filter, AstrMessageEvent, MessageEventResult
 from astrbot.api.star import Star
+from astrbot.api import logger
 
 from .memory import Memory
 from .store import Store
@@ -1743,7 +1744,7 @@ class Main(Star):
                         n = self.mem._np_extract(rows)
                         last_extract = _today()
                         if n:
-                            self.context.logger.info("[companion] 夜抽 %d 条" % n) if hasattr(self.context, "logger") else None
+                            logger.info("[companion] 夜抽 %d 条" % n)
                 except Exception:
                     pass
             except Exception:
