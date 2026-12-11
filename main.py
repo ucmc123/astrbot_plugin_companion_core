@@ -37,9 +37,43 @@ from . import settings as settings_mod
 from . import notes as notes_mod2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "data")
 CONFIG = os.path.join(HERE, "config")
+
+
+def _resolve_data_dir():
+    """优先用 AstrBot 的插件数据目录（data/plugin_data/<name>），失败才回落到插件目录。"""
+    pkg = "astrbot_plugin_companion_core"
+    try:
+        from astrbot.core.star.star_tools import StarTools
+        return str(StarTools.get_data_dir(pkg))
+    except Exception:
+        return os.path.join(HERE, "data")
+
+
+DATA = os.environ.get("DAFEIYU_DATA") or _resolve_data_dir()
 os.makedirs(DATA, exist_ok=True)
+
+
+def _migrate_old_data():
+    """老版本把数据写在插件目录的 data/ 里，搬一次过去。"""
+    old = os.path.join(HERE, "data")
+    if os.path.abspath(old) == os.path.abspath(DATA) or not os.path.isdir(old):
+        return
+    try:
+        for root, _dirs, files in os.walk(old):
+            rel = os.path.relpath(root, old)
+            dst = os.path.join(DATA, rel) if rel != "." else DATA
+            os.makedirs(dst, exist_ok=True)
+            for f in files:
+                sp = os.path.join(dst, f)
+                if not os.path.exists(sp):
+                    with open(os.path.join(root, f), "rb") as src, open(sp, "wb") as out:
+                        out.write(src.read())
+    except Exception:
+        pass
+
+
+_migrate_old_data()
 
 
 def _read_json(path, default=None):
@@ -645,36 +679,64 @@ class Main(Star):
 
     # ---------- 天气 ----------
     def _weather_text(self):
-        """她所在地的天气，30 分钟缓存；拿不到就不给。"""
-        import json as _j
-        import time as _t
-        import urllib.request as _u
+        """只读缓存（真正取天气在后台异步做，见 _refresh_weather）。"""
         cfg = self.cfg.get("location") or {}
         if not cfg.get("enabled", True):
             return ""
+        try:
+            old = self._read_json(os.path.join(self.data, "weather.json"), {}) or {}
+        except Exception:
+            return ""
+        line = str(old.get("line") or "")
+        age = time.time() - float(old.get("ts") or 0)
+        if line and age < 3 * 3600:      # 3 小时内有效
+            return line
+        return ""
+
+    async def _refresh_weather(self):
+        """异步取天气（不阻塞事件循环），成功就写缓存。"""
+        cfg = self.cfg.get("location") or {}
+        if not cfg.get("enabled", True):
+            return
         city = str(cfg.get("city") or "").strip()
         if not city:
-            return ""
+            return
         p = os.path.join(self.data, "weather.json")
         try:
-            old = _j.load(open(p, encoding="utf-8"))
-            if _t.time() - float(old.get("ts") or 0) < 1800:
-                return old.get("line") or ""
-        except Exception:
-            old = {}
-        try:
-            url = "https://wttr.in/%s?format=%%l:+%%C+%%t&m" % city
-            raw = _u.urlopen(url, timeout=8).read().decode("utf-8", "ignore").strip()
-        except Exception:
-            raw = ""
-        if not raw:
-            return old.get("line") or ""
-        line = "【我这边天气】" + raw[:60] + "\n"
-        try:
-            _j.dump({"ts": _t.time(), "line": line}, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            old = self._read_json(p, {}) or {}
+            if time.time() - float(old.get("ts") or 0) < int((self.cfg.get("location") or {}).get("cache_minutes", 30)) * 60:
+                return
         except Exception:
             pass
-        return line
+        url = "https://wttr.in/%s?format=%%l:+%%C+%%t&m" % city
+        raw = ""
+        # 优先 aiohttp
+        try:
+            import aiohttp
+            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=6)) as sess:
+                async with sess.get(url) as resp:
+                    raw = (await resp.text()).strip()
+        except Exception:
+            raw = ""
+        # 退路：线程池里跑阻塞请求，仍然不卡事件循环
+        if not raw:
+            try:
+                import asyncio as _a
+                import urllib.request as _u
+
+                def _fetch():
+                    return _u.urlopen(url, timeout=6).read().decode("utf-8", "ignore").strip()
+
+                raw = await _a.to_thread(_fetch)
+            except Exception:
+                raw = ""
+        if not raw:
+            return
+        line = "【我这边天气】" + raw[:60] + "\n"
+        try:
+            self._write_json(p, {"ts": time.time(), "line": line})
+        except Exception:
+            pass
 
     # ---------- 对话记录 ----------
     def _transcript(self, cap=None):
@@ -772,10 +834,27 @@ class Main(Star):
             if not mat:
                 return
             body = "\n【你这会儿的状态与记忆】\n" + mat
+            # 2026-12-11 按审核意见：动态材料不进 system_prompt（会毁 prompt cache），
+            # 走 extra_user_content_parts，并标记为临时（不写进历史）
+            injected = False
             try:
-                req.system_prompt = (req.system_prompt or "") + body
+                from astrbot.core.agent.message import TextPart
+                part = TextPart(text=body)
+                try:
+                    part.mark_as_temp()
+                except Exception:
+                    pass
+                parts = list(getattr(req, "extra_user_content_parts", None) or [])
+                parts.append(part)
+                req.extra_user_content_parts = parts
+                injected = True
             except Exception:
-                pass
+                injected = False
+            if not injected:
+                try:
+                    req.system_prompt = (req.system_prompt or "") + body
+                except Exception:
+                    pass
         except Exception:
             pass
 
@@ -1464,6 +1543,11 @@ class Main(Star):
                                 events_mod.add(self.data, "主动跟他说了一句", "主动", cue[:20])
                             except Exception:
                                 pass
+                except Exception:
+                    pass
+                # 天气（异步刷新）
+                try:
+                    await self._refresh_weather()
                 except Exception:
                     pass
                 # 日程对齐（每轮）

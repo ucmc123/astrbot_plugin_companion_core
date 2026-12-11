@@ -53,7 +53,11 @@ VAGUE = ("你说过了", "你说过的", "你说过", "我说过了", "我说过
 def check(text, his_quotes, her_quotes):
     t = str(text or "")
     _vague = t.strip("。！？，,.!? ")
-    if _vague in ("你说过", "你说过了", "你说过的", "我说过", "我说过了", "我说过的") \
+    # "你说的啊/你说的嘛"这种没带内容的，不算引用错误
+    if "你说的" in t and not re.search(r"你说的[\u4e00-\u9fa5]{2,}", t):
+        return True, ""
+    if _vague in ("你说过", "你说过了", "你说过的", "我说过", "我说过了", "我说过的",
+                  "你答应过", "你答应我的", "你答应我了", "我答应过") \
             and "｜" not in t:
         return True, ""   # “你说过了”这种没带内容的，不算引用错误
     if any(k in t for k in QUESTION_SAFE) and "｜" not in t:
