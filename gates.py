@@ -109,10 +109,5 @@ def check(text, today_texts, action_gate=None, his_quotes=None, her_quotes=None,
                 continue  # 说了做过，但今天没有对应记录
         keep.append(x)
     if not keep:
-        try:
-            from . import events as _ev
-            _ev.add('.', '门删空：' + str(text)[:40], 'gate')
-        except Exception:
-            pass
         return ""
     return cleanup.clean("。".join(keep))

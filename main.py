@@ -42,16 +42,27 @@ CONFIG = os.path.join(HERE, "config")
 
 
 def _resolve_data_dir():
-    """优先用 AstrBot 的插件数据目录（data/plugin_data/<name>），失败才回落到插件目录。"""
+    """固定使用 AstrBot 的插件数据目录（data/plugin_data/<name>）。
+
+    不再回退到插件自身目录，也不允许用环境变量改写。
+    """
     pkg = "astrbot_plugin_companion_core"
     try:
         from astrbot.core.star.star_tools import StarTools
         return str(StarTools.get_data_dir(pkg))
     except Exception:
-        return os.path.join(HERE, "data")
+        pass
+    # 退一步：用 AstrBot 数据根拼同样的路径（仍然不是插件目录）
+    try:
+        from astrbot.core.utils.astrbot_path import get_astrbot_data_path
+        p = os.path.join(get_astrbot_data_path(), "plugin_data", pkg)
+        os.makedirs(p, exist_ok=True)
+        return p
+    except Exception as exc:
+        raise RuntimeError("无法定位插件数据目录 data/plugin_data/%s: %s" % (pkg, exc))
 
 
-DATA = os.environ.get("DAFEIYU_DATA") or _resolve_data_dir()
+DATA = _resolve_data_dir()
 os.makedirs(DATA, exist_ok=True)
 
 
@@ -841,10 +852,14 @@ class Main(Star):
             try:
                 from astrbot.core.agent.message import TextPart
                 part = TextPart(text=body)
-                try:
-                    part.mark_as_temp()
-                except Exception:
-                    pass
+                for _meth in ("make_as_temp", "mark_as_temp", "as_temp"):
+                    _fn = getattr(part, _meth, None)
+                    if callable(_fn):
+                        try:
+                            _fn()
+                            break
+                        except Exception:
+                            continue
                 parts = list(getattr(req, "extra_user_content_parts", None) or [])
                 parts.append(part)
                 req.extra_user_content_parts = parts
@@ -852,10 +867,7 @@ class Main(Star):
             except Exception:
                 injected = False
             if not injected:
-                try:
-                    req.system_prompt = (req.system_prompt or "") + body
-                except Exception:
-                    pass
+                logger.warning("[companion] 动态材料注入失败（extra_user_content_parts 不可用），本轮跳过")
         except Exception:
             pass
 
